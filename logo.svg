@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="VELORA">
+ <defs>
+  <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fffe0"/><stop offset=".48" stop-color="#4ac6ec"/><stop offset="1" stop-color="#4671ff"/></linearGradient>
+  <linearGradient id="b" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3452ed"/><stop offset=".55" stop-color="#729bff"/><stop offset="1" stop-color="#d3fff1"/></linearGradient>
+ </defs>
+ <path d="M20 38h43l60 111-22 42z" fill="url(#a)"/>
+ <path d="M101 191l22-42L179 38h43l-96 164z" fill="url(#b)"/>
+ <path d="M101 191l22-42 16 29-13 24z" fill="#273fc0"/>
+</svg>
