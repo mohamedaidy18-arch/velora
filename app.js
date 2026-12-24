@@ -32,8 +32,8 @@ let lang=document.documentElement.lang==='en'?'en':'ar',currency='EGP';
 const el=id=>document.getElementById(id);
 function element(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function price(n){return n.toLocaleString('en-US')+' '+currency}
-Object.assign(t.ar,{headline:'نصمم حضور علامتك',accent:'ليُرى ويُتذكر.',intro:'فيلورا استوديو للهوية البصرية والمحتوى والتسويق. استكشف الخدمات والباقات وجهّز ملخص مشروعك.',studio:'فيلورا · استوديو إبداعي'});
-Object.assign(t.en,{headline:'A brand worth',accent:'remembering.',intro:'Velora is a creative studio for brand identity, content and marketing. Explore services and packages and prepare your project brief.',studio:'Velora Creative Studio'});
+Object.assign(t.ar,{headline:'نصمم حضور علامتك',accent:'ليُرى ويُتذكر.',intro:'فيلورا استوديو للهوية البصرية والمحتوى والتسويق. استكشف الخدمات والباقات وأرسل طلب مشروعك لمتابعة تقدمه.',studio:'فيلورا · استوديو إبداعي'});
+Object.assign(t.en,{headline:'A brand worth',accent:'remembering.',intro:'Velora is a creative studio for brand identity, content and marketing. Explore services and packages, then submit and track your project.',studio:'Velora Creative Studio'});
 function render(){
  const ar=lang==='ar',d=t[lang],i=ar?0:1;
  d.faq=ar?'أسئلة شائعة':'Frequently asked questions';
@@ -129,18 +129,21 @@ if(location.protocol!=='file:'){
 el('requestForm').onsubmit=async e=>{
  e.preventDefault();const form=e.currentTarget,data=Object.fromEntries(new FormData(form));
  if(window.VELORA_PUBLIC){
-  const labels=lang==='ar'?['الاسم','البريد','الخدمة','الميزانية','التفاصيل']:['Name','Email','Service','Budget','Details'];
-  const values=[data.name,data.email,data.interest,data.budget,data.details];
-  const blob=new Blob([labels.map((v,i)=>v+': '+values[i]).join('\n')],{type:'text/plain;charset=utf-8'});
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='VELORA-project-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  el('result').textContent=lang==='ar'?'تم تنزيل ملخص الطلب على جهازك.':'Your project brief has been downloaded.';return
+  try{
+   const r=await fetch('/api/projects',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+   if(!r.ok)throw Error();
+   const receipt=await r.json();
+   el('result').textContent=(lang==='ar'?'تم حفظ طلبك. رقم المتابعة: ':'Request saved. Tracking reference: ')+receipt.reference;
+   form.reset();
+  }catch{el('result').textContent=t[lang].error}
+  return
  }
  if(location.protocol==='file:'){el('result').textContent=lang==='ar'?'هذه معاينة فقط. شغّل الخادم المحلي لتسجيل الطلب.':'Preview only. Start the local server to save requests.';return}
  try{const r=await fetch('/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error();const receipt=await r.json();el('result').textContent=t[lang].success+' '+(lang==='ar'?'رقم المتابعة ':'Reference ')+receipt.reference;form.reset()}catch{el('result').textContent=t[lang].error}
 };
 if(window.VELORA_PUBLIC){
- Object.assign(t.ar,{contactNote:'املأ البيانات لتنزيل ملخص مشروعك والاحتفاظ به للمشاركة مع فريق فيلورا.',submit:'تنزيل ملخص المشروع'});
- Object.assign(t.en,{contactNote:'Complete the form to download a project brief to share with the Velora team.',submit:'Download project brief'});
+ Object.assign(t.ar,{contactNote:'أرسل تفاصيل مشروعك واحفظ رقم المتابعة الذي يظهر بعد الإرسال.',submit:'إرسال طلب المشروع'});
+ Object.assign(t.en,{contactNote:'Submit your project details and keep the tracking reference shown after submission.',submit:'Submit project request'});
 }
 render();
 

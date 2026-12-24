@@ -8,21 +8,21 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="../signature.css"><link rel="icon" href="../logo.svg" type="image/svg+xml">
 <script>window.VELORA_PUBLIC=true</script>
-<script src="../app.js" defer></script>
+<script src="../app.js" defer></script><script src="../cloud.js" defer></script>
 
 
 <link rel="canonical" href="https://mohamedaidy18-arch.github.io/velora/ar/"><link rel="alternate" hreflang="ar" href="https://mohamedaidy18-arch.github.io/velora/ar/"><link rel="alternate" hreflang="en" href="https://mohamedaidy18-arch.github.io/velora/en/"><link rel="alternate" hreflang="x-default" href="https://mohamedaidy18-arch.github.io/velora/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"VELORA","alternateName":"فيلورا","url":"https://mohamedaidy18-arch.github.io/velora/","description":"استوديو فيلورا لتصميم الهويات البصرية والمحتوى والحملات التسويقية. استعرض الخدمات والباقات واطلب مشروعك."}</script></head>
 <body>
 <header class="header">
  <a class="brand" href="#home"><img class="brand-logo" src="../logo.svg" alt=""><span>VELORA</span></a>
- <nav id="nav"><a href="#services" data-t="services">الخدمات</a><a href="#plans" data-t="plans">الباقات</a><a href="#work" data-t="work">المعرض</a><a href="#about" data-t="about">من نحن</a></nav>
+ <nav id="nav"><a href="#services" data-t="services">الخدمات</a><a href="#plans" data-t="plans">الباقات</a><a href="#work" data-t="work">المعرض</a><a href="#about" data-t="about">من نحن</a><a href="#cloud-tracking" id="cloudNav">متابعة المشروع</a></nav>
  <div class="header-actions"><select id="palette" aria-label="Color palette"><option value="cobalt">◈ Cobalt</option><option value="mint">◈ Mint</option><option value="amber">◈ Amber</option></select><button id="mode" class="ghost" aria-label="Toggle dark or light mode">◐</button><button id="language" class="ghost">EN</button><a class="cta" href="#contact" data-t="request">اطلب خدمة</a><button id="menu" class="ghost" aria-label="Menu">☰</button></div>
 <div class="language-links"><a href="../ar/" lang="ar">العربية</a> <a href="../en/" lang="en">English</a></div></header>
 <main>
  <section class="hero" id="home">
   <div class="hero-copy"><div class="kicker"><span class="dot"></span><span data-t="studio">فيلورا · استوديو إبداعي</span></div>
    <h1><span data-t="headline">نصمم حضور علامتك</span><em data-t="accent">ليُرى ويُتذكر.</em></h1>
-   <p data-t="intro">فيلورا استوديو للهوية البصرية والمحتوى والتسويق. استكشف الخدمات والباقات وجهّز ملخص مشروعك.</p>
+   <p data-t="intro">فيلورا استوديو للهوية البصرية والمحتوى والتسويق. استكشف الخدمات والباقات وأرسل طلب مشروعك لمتابعة تقدمه.</p>
    <div class="buttons"><a class="cta" href="#contact"><span data-t="request">اطلب خدمة</span> ↗</a><a class="ghost" href="#plans" data-t="viewPlans">استعرض الباقات</a></div>
    <div class="trust"><span>✦ <span data-t="review">مراجعة بشرية للجودة</span></span><span>✦ <span data-t="bilingual">عربي وإنجليزي</span></span></div>
   </div>
@@ -60,7 +60,13 @@
 
 
 
-</main>
+<section class="section pricing" id="cloud-tracking">
+<small>08 / PROJECT TRACKING</small><h2 id="cloudTitle">متابعة المشروع</h2>
+<form id="cloudTrackForm"><label><span id="cloudRefLabel">رقم المتابعة</span>
+<input name="reference" required dir="ltr" placeholder="VLR-..." maxlength="36"></label>
+<button class="cta" id="cloudTrackButton">عرض التقدم</button></form>
+<p id="cloudStatus" role="status"></p>
+</section></main>
 <footer><a class="brand" href="#home"><img class="brand-logo" src="../logo.svg" alt=""><span>VELORA</span></a><div><span data-t="footer">استوديو إبداعي من مصر</span><br><strong>ENG&#92;MOHAMED AIDY</strong><br><span data-t="founder">مؤسس الشركة ومطور الموقع</span></div></footer>
 
 </body></html>

@@ -8,14 +8,14 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="signature.css"><link rel="icon" href="logo.svg" type="image/svg+xml">
 <script>window.VELORA_PUBLIC=true</script>
-<script src="app.js" defer></script>
+<script src="app.js" defer></script><script src="cloud.js" defer></script>
 
 
 </head>
 <body>
 <header class="header">
  <a class="brand" href="#home"><img class="brand-logo" src="logo.svg" alt=""><span>VELORA</span></a>
- <nav id="nav"><a href="#services" data-t="services"></a><a href="#plans" data-t="plans"></a><a href="#work" data-t="work"></a><a href="#about" data-t="about"></a></nav>
+ <nav id="nav"><a href="#services" data-t="services"></a><a href="#plans" data-t="plans"></a><a href="#work" data-t="work"></a><a href="#about" data-t="about"></a><a href="#cloud-tracking" id="cloudNav">متابعة المشروع</a></nav>
  <div class="header-actions"><select id="palette" aria-label="Color palette"><option value="cobalt">◈ Cobalt</option><option value="mint">◈ Mint</option><option value="amber">◈ Amber</option></select><button id="mode" class="ghost" aria-label="Toggle dark or light mode">◐</button><button id="language" class="ghost">EN</button><a class="cta" href="#contact" data-t="request"></a><button id="menu" class="ghost" aria-label="Menu">☰</button></div>
 </header>
 <main>
@@ -60,7 +60,13 @@
 
 
 
-</main>
+<section class="section pricing" id="cloud-tracking">
+<small>08 / PROJECT TRACKING</small><h2 id="cloudTitle">متابعة المشروع</h2>
+<form id="cloudTrackForm"><label><span id="cloudRefLabel">رقم المتابعة</span>
+<input name="reference" required dir="ltr" placeholder="VLR-..." maxlength="36"></label>
+<button class="cta" id="cloudTrackButton">عرض التقدم</button></form>
+<p id="cloudStatus" role="status"></p>
+</section></main>
 <footer><a class="brand" href="#home"><img class="brand-logo" src="logo.svg" alt=""><span>VELORA</span></a><div><span data-t="footer"></span><br><strong>ENG&#92;MOHAMED AIDY</strong><br><span data-t="founder"></span></div></footer>
 
 </body></html>

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: velora-studio
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: cloud
+    buildCommand: pip install -r requirements.txt
+    startCommand: flask --app cloud_app init-db && gunicorn cloud_app:app
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: velora-studio-db
+          property: connectionString
+databases:
+  - name: velora-studio-db
+    plan: free
+    region: frankfurt

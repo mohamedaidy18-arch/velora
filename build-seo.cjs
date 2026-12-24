@@ -2,8 +2,8 @@
 const fs=require('fs'),path=require('path'),root=__dirname;
 const source=fs.readFileSync(path.join(root,'app.js'),'utf8');
 const data=new Function(source.slice(0,source.indexOf('let lang='))+'; return {t,plans,services,extras}')();
-Object.assign(data.t.ar,{headline:'نصمم حضور علامتك',accent:'ليُرى ويُتذكر.',intro:'فيلورا استوديو للهوية البصرية والمحتوى والتسويق. استكشف الخدمات والباقات وجهّز ملخص مشروعك.',studio:'فيلورا · استوديو إبداعي'});
-Object.assign(data.t.en,{headline:'A brand worth',accent:'remembering.',intro:'Velora is a creative studio for brand identity, content and marketing. Explore services and packages and prepare your project brief.',studio:'Velora Creative Studio'});
+Object.assign(data.t.ar,{headline:'نصمم حضور علامتك',accent:'ليُرى ويُتذكر.',intro:'فيلورا استوديو للهوية البصرية والمحتوى والتسويق. استكشف الخدمات والباقات وأرسل طلب مشروعك لمتابعة تقدمه.',studio:'فيلورا · استوديو إبداعي'});
+Object.assign(data.t.en,{headline:'A brand worth',accent:'remembering.',intro:'Velora is a creative studio for brand identity, content and marketing. Explore services and packages, then submit and track your project.',studio:'Velora Creative Studio'});
 const base=(process.argv[2]||'').replace(/\/$/,'');
 if(base&&!/^https?:\/\/[^/]+(?:\/[^?#]*)?$/.test(base))throw Error('Pass the public site URL');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -24,7 +24,7 @@ function page(lang,sub){
  html=html.replace('<div class="extras-grid" id="extrasGrid"></div>','<div class="extras-grid" id="extrasGrid">'+extras+'</div>');
  const links='<div class="language-links"><a href="'+prefix+'ar/" lang="ar">العربية</a> <a href="'+prefix+'en/" lang="en">English</a></div>';
  html=html.replace('</header>',links+'</header>');
- if(sub)html=html.replace(/(src|href)="(style\.css|theme\.css|signature\.css|logo\.svg|app\.js|tracking\.js|payments\.js|admin\.html|ops\.html)"/g,'$1="../$2"');
+ if(sub)html=html.replace(/(src|href)="(style\.css|theme\.css|signature\.css|logo\.svg|app\.js|cloud\.js|tracking\.js|payments\.js|admin\.html|ops\.html)"/g,'$1="../$2"');
  if(base){
   const url=base+'/'+(sub?lang+'/':'ar/');
   const tags='<link rel="canonical" href="'+url+'"><link rel="alternate" hreflang="ar" href="'+base+'/ar/"><link rel="alternate" hreflang="en" href="'+base+'/en/"><link rel="alternate" hreflang="x-default" href="'+base+'/">';
