@@ -2,8 +2,8 @@
 const fs=require('fs'),path=require('path'),root=__dirname;
 const source=fs.readFileSync(path.join(root,'app.js'),'utf8');
 const data=new Function(source.slice(0,source.indexOf('let lang='))+'; return {t,plans,services,extras}')();
-Object.assign(data.t.ar,{headline:'نصمم حضور علامتك',accent:'ليُرى ويُتذكر.',intro:'فيلورا استوديو للهوية البصرية والمحتوى والتسويق. اختر خدمة أو باقة، وتابع مشروعك خطوة بخطوة.',studio:'فيلورا · استوديو إبداعي'});
-Object.assign(data.t.en,{headline:'A brand worth',accent:'remembering.',intro:'Velora is a creative studio for brand identity, content and marketing. Choose a service or package and follow your project as it develops.',studio:'Velora Creative Studio'});
+Object.assign(data.t.ar,{headline:'نصمم حضور علامتك',accent:'ليُرى ويُتذكر.',intro:'فيلورا استوديو للهوية البصرية والمحتوى والتسويق. استكشف الخدمات والباقات وجهّز ملخص مشروعك.',studio:'فيلورا · استوديو إبداعي'});
+Object.assign(data.t.en,{headline:'A brand worth',accent:'remembering.',intro:'Velora is a creative studio for brand identity, content and marketing. Explore services and packages and prepare your project brief.',studio:'Velora Creative Studio'});
 const base=(process.argv[2]||'').replace(/\/$/,'');
 if(base&&!/^https?:\/\/[^/]+(?:\/[^?#]*)?$/.test(base))throw Error('Pass the public site URL');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
