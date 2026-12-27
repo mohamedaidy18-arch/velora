@@ -1,5 +1,6 @@
 import argparse
 from contextlib import closing
+from datetime import datetime
 import json
 import pathlib
 import sqlite3
@@ -12,7 +13,7 @@ APP = ROOT.parent / "cloudflare-app"
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS projects (id INTEGER PRIMARY KEY AUTOINCREMENT, reference TEXT UNIQUE NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL, interest TEXT NOT NULL, budget TEXT NOT NULL, details TEXT NOT NULL, stage TEXT NOT NULL DEFAULT 'New', progress INTEGER NOT NULL DEFAULT 0, public_update TEXT NOT NULL DEFAULT '', target_date TEXT, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS team_members (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, role TEXT NOT NULL, office TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS team_tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, member_id INTEGER REFERENCES team_members(id), title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'To do', due TEXT);
+CREATE TABLE IF NOT EXISTS team_tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, member_id INTEGER REFERENCES team_members(id), project_id INTEGER REFERENCES projects(id), title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'To do', due TEXT);
 CREATE TABLE IF NOT EXISTS payment_methods (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, label TEXT NOT NULL, holder TEXT NOT NULL, account TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1);
 """
 
@@ -54,13 +55,21 @@ class Database:
         for statement in SCHEMA.split(";"):
             if statement.strip():
                 self.run(statement)
+        columns = self.run("PRAGMA table_info(team_tasks)")
+        if not any(column["name"] == "project_id" for column in columns):
+            if self.local:
+                stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+                backup = str(self.local) + ".before-planning-" + stamp + ".sqlite"
+                with closing(sqlite3.connect(self.local)) as source, closing(sqlite3.connect(backup)) as target:
+                    source.backup(target)
+            self.run("ALTER TABLE team_tasks ADD COLUMN project_id INTEGER REFERENCES projects(id)")
 
 
 def save(db, collection, data):
     fields = {
         "projects": ("stage", "progress", "public_update", "target_date"),
         "team_members": ("name", "role", "office"),
-        "team_tasks": ("member_id", "title", "status", "due"),
+        "team_tasks": ("member_id", "project_id", "title", "status", "due"),
         "payment_methods": ("kind", "label", "holder", "account", "active"),
     }
     if collection not in fields or not isinstance(data, dict):
@@ -70,10 +79,14 @@ def save(db, collection, data):
         if key not in data:
             continue
         value = data[key]
-        if key in ("progress", "member_id", "active"):
+        if key in ("progress", "member_id", "project_id", "active"):
             value = None if value in ("", None) else int(value)
             if key == "progress" and (value is None or not 0 <= value <= 100):
                 raise ValueError("Progress must be between 0 and 100")
+            if key in ("member_id", "project_id") and value is not None:
+                table = "team_members" if key == "member_id" else "projects"
+                if not db.run("SELECT id FROM " + table + " WHERE id=" + str(value)):
+                    raise ValueError("Selected record does not exist")
         else:
             value = str(value or "").strip()[:3000]
         values[key] = value
@@ -131,7 +144,8 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as exc:
                 self.reply(503, {"error": str(exc)})
             return
-        files = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"), "/style.css": ("style.css", "text/css")}
+        files = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
+                 "/planning.js": ("planning.js", "text/javascript"), "/style.css": ("style.css", "text/css")}
         if path not in files:
             self.reply(404, {"error": "Not found"})
             return
