@@ -1,4 +1,5 @@
 import {initialize,json} from '../../lib/db.js';
+import {projectWorkStatements} from '../../lib/workflow.js';
 export async function onRequestPost({request,env}){
  let data;
  try{data=await request.json()}catch{return json({error:'Invalid request'},400)}
@@ -9,7 +10,10 @@ export async function onRequestPost({request,env}){
   return json({error:'Invalid project details'},400);
  await initialize(env.DB);
  const reference='VLR-'+crypto.randomUUID().replaceAll('-','').toUpperCase();
- await env.DB.prepare('INSERT INTO projects (reference,name,email,interest,budget,details) VALUES (?,?,?,?,?,?)')
-  .bind(reference,...values).run();
+ await env.DB.batch([
+  env.DB.prepare('INSERT INTO projects (reference,name,email,interest,budget,details) VALUES (?,?,?,?,?,?)')
+   .bind(reference,...values),
+  ...projectWorkStatements(env.DB,reference,values[2])
+ ]);
  return json({reference},201);
 }

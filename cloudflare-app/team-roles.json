@@ -1,8 +1,240 @@
 [
- {"name":"مدير المشاريع","nameEn":"Project Manager","office":"إدارة المشاريع","officeEn":"Project Operations","tasks":["تحديد نطاق المشروع والمواعيد","توزيع المهام على الفريق","مراجعة تقدم المشروع مع العميل"],"tasksEn":["Define project scope and dates","Assign work to the team","Review progress with the client"]},
- {"name":"مصمم الهوية","nameEn":"Brand Designer","office":"التصميم","officeEn":"Design","tasks":["إعداد اتجاه الهوية البصرية","تصميم الشعار ولوحة الألوان","تجهيز ملفات الهوية للتسليم"],"tasksEn":["Develop the visual direction","Design the logo and palette","Prepare identity assets"]},
- {"name":"مصمم المحتوى","nameEn":"Content Designer","office":"التصميم","officeEn":"Design","tasks":["تخطيط تصاميم المنشورات","إنتاج قوالب التواصل الاجتماعي","مراجعة مقاسات الملفات"],"tasksEn":["Plan post designs","Create social templates","Review asset dimensions"]},
- {"name":"كاتب المحتوى","nameEn":"Copywriter","office":"المحتوى","officeEn":"Content","tasks":["جمع متطلبات نبرة العلامة","كتابة نصوص المنشورات","مراجعة النصوص العربية والإنجليزية"],"tasksEn":["Define the brand voice","Write post copy","Review Arabic and English copy"]},
- {"name":"مسؤول التسويق","nameEn":"Marketing Specialist","office":"التسويق","officeEn":"Marketing","tasks":["تحديد الجمهور والقنوات","إعداد خطة الحملة","تجهيز تقرير الأداء"],"tasksEn":["Identify audiences and channels","Prepare the campaign plan","Prepare the performance report"]},
- {"name":"مراجع الجودة","nameEn":"Quality Reviewer","office":"المراجعة","officeEn":"Review","tasks":["مراجعة اتساق الهوية","مراجعة مخرجات المشروع","تأكيد جاهزية ملفات التسليم"],"tasksEn":["Review brand consistency","Review project deliverables","Confirm handover readiness"]}
+  {
+    "name": "مدير المشاريع",
+    "nameEn": "Project Manager",
+    "office": "إدارة المشاريع",
+    "officeEn": "Project Operations",
+    "tasks": [
+      "تحديد نطاق المشروع والمواعيد",
+      "توزيع المهام على الفريق",
+      "مراجعة تقدم المشروع مع العميل"
+    ],
+    "tasksEn": [
+      "Define project scope and dates",
+      "Assign work to the team",
+      "Review progress with the client"
+    ],
+    "key": "project"
+  },
+  {
+    "name": "مصمم الهوية",
+    "nameEn": "Brand Designer",
+    "office": "التصميم",
+    "officeEn": "Design",
+    "tasks": [
+      "إعداد اتجاه الهوية البصرية",
+      "تصميم الشعار ولوحة الألوان",
+      "تجهيز ملفات الهوية للتسليم"
+    ],
+    "tasksEn": [
+      "Develop the visual direction",
+      "Design the logo and palette",
+      "Prepare identity assets"
+    ],
+    "key": "brand"
+  },
+  {
+    "name": "مصمم المحتوى",
+    "nameEn": "Content Designer",
+    "office": "التصميم",
+    "officeEn": "Design",
+    "tasks": [
+      "تخطيط تصاميم المنشورات",
+      "إنتاج قوالب التواصل الاجتماعي",
+      "مراجعة مقاسات الملفات"
+    ],
+    "tasksEn": [
+      "Plan post designs",
+      "Create social templates",
+      "Review asset dimensions"
+    ],
+    "key": "social"
+  },
+  {
+    "name": "كاتب المحتوى",
+    "nameEn": "Copywriter",
+    "office": "المحتوى",
+    "officeEn": "Content",
+    "tasks": [
+      "جمع متطلبات نبرة العلامة",
+      "كتابة نصوص المنشورات",
+      "مراجعة النصوص العربية والإنجليزية"
+    ],
+    "tasksEn": [
+      "Define the brand voice",
+      "Write post copy",
+      "Review Arabic and English copy"
+    ],
+    "key": "copy"
+  },
+  {
+    "name": "مسؤول التسويق",
+    "nameEn": "Marketing Specialist",
+    "office": "التسويق",
+    "officeEn": "Marketing",
+    "tasks": [
+      "تحديد الجمهور والقنوات",
+      "إعداد خطة الحملة",
+      "تجهيز تقرير الأداء"
+    ],
+    "tasksEn": [
+      "Identify audiences and channels",
+      "Prepare the campaign plan",
+      "Prepare the performance report"
+    ],
+    "key": "marketing"
+  },
+  {
+    "name": "مراجع الجودة",
+    "nameEn": "Quality Reviewer",
+    "office": "المراجعة",
+    "officeEn": "Review",
+    "tasks": [
+      "مراجعة اتساق الهوية",
+      "مراجعة مخرجات المشروع",
+      "تأكيد جاهزية ملفات التسليم"
+    ],
+    "tasksEn": [
+      "Review brand consistency",
+      "Review project deliverables",
+      "Confirm handover readiness"
+    ],
+    "key": "quality"
+  },
+  {
+    "key": "account",
+    "name": "مدير حساب العميل",
+    "nameEn": "Account Lead",
+    "office": "علاقات العملاء",
+    "officeEn": "Client Relations",
+    "tasks": [
+      "تجميع متطلبات العميل",
+      "تنسيق اجتماع البداية",
+      "متابعة ملاحظات العميل"
+    ],
+    "tasksEn": [
+      "Collect client requirements",
+      "Coordinate kickoff",
+      "Follow up on feedback"
+    ]
+  },
+  {
+    "key": "art",
+    "name": "مدير إبداعي",
+    "nameEn": "Creative Director",
+    "office": "الإبداع",
+    "officeEn": "Creative",
+    "tasks": [
+      "تحديد الاتجاه الإبداعي",
+      "مراجعة التصور الأولي",
+      "اعتماد اتجاه التصميم"
+    ],
+    "tasksEn": [
+      "Set creative direction",
+      "Review initial concepts",
+      "Approve design direction"
+    ]
+  },
+  {
+    "key": "video",
+    "name": "محرر فيديو",
+    "nameEn": "Video Editor",
+    "office": "الإنتاج",
+    "officeEn": "Production",
+    "tasks": [
+      "تحديد اللقطات المطلوبة",
+      "تجميع النسخة الأولية",
+      "تجهيز نسخة التسليم"
+    ],
+    "tasksEn": [
+      "Identify required footage",
+      "Assemble a first cut",
+      "Prepare final export"
+    ]
+  },
+  {
+    "key": "motion",
+    "name": "مصمم موشن",
+    "nameEn": "Motion Designer",
+    "office": "الإنتاج",
+    "officeEn": "Production",
+    "tasks": [
+      "تخطيط الحركة",
+      "تنفيذ عناصر الموشن",
+      "تجهيز مقاسات التصدير"
+    ],
+    "tasksEn": [
+      "Plan motion",
+      "Create motion elements",
+      "Prepare export sizes"
+    ]
+  },
+  {
+    "key": "print",
+    "name": "مصمم مطبوعات",
+    "nameEn": "Print Designer",
+    "office": "التصميم",
+    "officeEn": "Design",
+    "tasks": [
+      "تحديد مقاسات الطباعة",
+      "إعداد تخطيط المطبوعات",
+      "تجهيز ملفات الإنتاج"
+    ],
+    "tasksEn": [
+      "Confirm print dimensions",
+      "Lay out print materials",
+      "Prepare production files"
+    ]
+  },
+  {
+    "key": "ads",
+    "name": "أخصائي حملات",
+    "nameEn": "Campaign Specialist",
+    "office": "التسويق",
+    "officeEn": "Marketing",
+    "tasks": [
+      "تحديد هدف الحملة",
+      "إعداد موجز الإعلان",
+      "تخطيط متابعة الأداء"
+    ],
+    "tasksEn": [
+      "Define campaign goals",
+      "Prepare the ad brief",
+      "Plan performance tracking"
+    ]
+  },
+  {
+    "key": "research",
+    "name": "باحث السوق",
+    "nameEn": "Market Researcher",
+    "office": "الاستراتيجية",
+    "officeEn": "Strategy",
+    "tasks": [
+      "تحليل الجمهور",
+      "مراجعة المنافسين",
+      "تلخيص فرص التميز"
+    ],
+    "tasksEn": [
+      "Analyze audiences",
+      "Review competitors",
+      "Summarize opportunities"
+    ]
+  },
+  {
+    "key": "analytics",
+    "name": "محلل الأداء",
+    "nameEn": "Performance Analyst",
+    "office": "التحليلات",
+    "officeEn": "Analytics",
+    "tasks": [
+      "تحديد مؤشرات الأداء",
+      "إعداد قالب التقرير",
+      "مراجعة النتائج المتاحة"
+    ],
+    "tasksEn": [
+      "Define performance indicators",
+      "Prepare a report template",
+      "Review available results"
+    ]
+  }
 ]

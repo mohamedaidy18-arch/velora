@@ -13,7 +13,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(!r.ok)throw Error();
    const p=await r.json();
    const stages={'New':'جديد','Qualified':'تمت المراجعة','Proposal review':'مراجعة العرض','In production':'قيد التنفيذ','Quality review':'مراجعة الجودة','Delivered':'تم التسليم','Closed':'مغلق'};
-   status.textContent=(ar?'المرحلة: ':'Stage: ')+(ar?(stages[p.stage]||p.stage):p.stage)+' · '+p.progress+'%'+(p.public_update?' · '+p.public_update:'');
+   const plan=Number.isFinite(p.planned_tasks)?' · '+(ar?'المهام المخططة ':'Planned tasks: ')+p.planned_tasks+' / '+(ar?'مكتملة ':'completed ')+p.completed_tasks:'';
+   status.textContent=(ar?'المرحلة: ':'Stage: ')+(ar?(stages[p.stage]||p.stage):p.stage)+' · '+p.progress+'%'+plan+(p.public_update?' · '+p.public_update:'');
   }catch{status.textContent=ar?'لم نتمكن من العثور على المشروع. راجع الرقم وحاول مجددًا.':'Project not found. Check the reference and try again.'}
  });
 });

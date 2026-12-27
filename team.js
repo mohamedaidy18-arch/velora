@@ -10,7 +10,7 @@
   const section=make('section','section team-section');section.id='team';
   const label=make('small');label.textContent='05 / STUDIO TEAM';
   const heading=make('h2');bilingual(heading,'فريق العمل المقترح','Proposed studio team');
-  const intro=make('p','subtle');bilingual(intro,'أدوار ومسؤوليات جاهزة للتوزيع على فريق أرابيسك.','Suggested roles and responsibilities for the Arabesque team.');
+  const intro=make('p','subtle');bilingual(intro,'أدوار تخصصية مقترحة. عند إرسال طلب تُنشأ مهام مناسبة للخدمة وتُربط بالأدوار مع مواعيد تخطيطية.','Proposed specialist roles. A submitted request creates service-specific tasks linked to roles with estimated dates.');
   const grid=make('div','team-grid');section.append(label,heading,intro,grid);anchor.before(section);
   const nav=document.querySelector('#nav');
   if(nav){const link=make('a');link.href='#team';bilingual(link,'الفريق','Team');nav.append(link)}
