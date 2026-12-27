@@ -3,6 +3,23 @@
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  function attach(){
   if(reduced.matches)return;
+  const layers=[...document.querySelectorAll('.hero, .section')];
+  let scrollFrame=0;
+  function updateLayers(){
+   scrollFrame=0;
+   const height=window.innerHeight;
+   const positions=layers.map(node=>({node,rect:node.getBoundingClientRect()}));
+   for(const {node,rect} of positions){
+    if(rect.bottom<0||rect.top>height)continue;
+    const distance=Math.max(-1,Math.min(1,(rect.top+rect.height*.5-height*.5)/height));
+    node.style.setProperty('--text-drift',(distance*-16).toFixed(2)+'px');
+    node.style.setProperty('--bg-drift',(distance*55).toFixed(2)+'px');
+   }
+  }
+  function scheduleLayers(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updateLayers)}
+  window.addEventListener('scroll',scheduleLayers,{passive:true});
+  window.addEventListener('resize',scheduleLayers,{passive:true});
+  scheduleLayers();
   const art=document.querySelector('.hero-art');
   if(art){
    art.addEventListener('pointermove',e=>{

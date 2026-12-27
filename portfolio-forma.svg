@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#c8ac78"/><stop offset="1" stop-color="#785c39"/></linearGradient>
+ <linearGradient id="box" x2="1" y2="1"><stop stop-color="#285951"/><stop offset="1" stop-color="#0b302d"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="190%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+ <pattern id="p" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 18L18 0l18 18-18 18z" fill="none" stroke="#e3c285" stroke-opacity=".35"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0h640v420H0z"/>
+<path d="M0 40L640 0v55L0 135z" fill="#f7dc9e" opacity=".15"/>
+<path d="M143 90l275-42 102 253-308 76z" fill="#302b20" opacity=".5" filter="url(#shadow)"/>
+<g transform="translate(120 77) rotate(-10 180 130)">
+ <path d="M18 17h330v232H18z" fill="#0b2a27"/>
+ <path d="M0 0h330v232H0z" fill="url(#box)" stroke="#c5a466" stroke-width="2"/>
+ <path d="M0 0h330v232H0z" fill="url(#p)"/>
+ <path d="M91 68l22-22 22 22-22 22z M103 68l10-10 10 10-10 10z" fill="none" stroke="#e9c783" stroke-width="3"/>
+ <text x="151" y="76" fill="#f6d99c" font-family="Georgia,serif" font-size="32" letter-spacing="5">FORMA</text>
+ <path d="M86 112h160" stroke="#c5a466"/>
+ <text x="165" y="133" text-anchor="middle" fill="#e1c58d" font-family="Arial" font-size="9" letter-spacing="3">OBJECTS &amp; FORM</text>
+</g>
+<g transform="translate(345 263) rotate(11)">
+ <rect x="3" y="5" width="186" height="97" rx="3" fill="#8b693b"/>
+ <rect width="186" height="97" rx="3" fill="#f5e8cc"/>
+ <path d="M14 15h158v67H14z" fill="none" stroke="#b79454"/>
+ <text x="93" y="57" text-anchor="middle" fill="#17443d" font-family="Georgia" font-size="23" letter-spacing="4">FORMA</text>
+</g></svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+<defs>
+ <linearGradient id="b" x2="1" y2="1"><stop stop-color="#f3d2b0"/><stop offset="1" stop-color="#b8785e"/></linearGradient>
+ <linearGradient id="c" x2="1" y2="1"><stop stop-color="#fff0d5"/><stop offset="1" stop-color="#d99d78"/></linearGradient>
+ <filter id="s" x="-40%" y="-40%" width="190%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<path fill="url(#b)" d="M0 0h640v420H0z"/>
+<circle cx="540" cy="55" r="140" fill="#f9debd" opacity=".4"/>
+<g transform="translate(105 45) rotate(-9 150 160)">
+ <rect x="8" y="12" width="235" height="314" rx="5" fill="#674739" opacity=".55" filter="url(#s)"/>
+ <rect width="235" height="314" rx="4" fill="#f9e9d2"/>
+ <path d="M32 250V130Q32 46 117 27q86 19 86 103v120z" fill="#a35741"/>
+ <path d="M46 245V135q0-72 71-92 72 20 72 92v110z" fill="url(#c)" stroke="#e9bd90" stroke-width="2"/>
+ <ellipse cx="118" cy="202" rx="49" ry="13" fill="#8f533d" opacity=".35"/>
+ <path d="M84 139h67l-9 52q-24 22-49 0z" fill="#b46e50"/>
+ <ellipse cx="117" cy="139" rx="34" ry="8" fill="#e9b88b"/>
+ <text x="117" y="281" text-anchor="middle" fill="#653f32" font-family="Georgia" font-size="22" letter-spacing="5">MAISON</text>
+</g>
+<g transform="translate(355 102) rotate(10 100 140)">
+ <rect x="7" y="9" width="183" height="266" rx="5" fill="#714a38" opacity=".5" filter="url(#s)"/>
+ <rect width="183" height="266" rx="4" fill="#874b39"/>
+ <circle cx="92" cy="110" r="60" fill="none" stroke="#e6b182" stroke-width="2"/>
+ <path d="M92 47q-54 62 0 126 54-64 0-126z M30 110q62-52 124 0-62 52-124 0z" fill="none" stroke="#e6b182" stroke-width="2"/>
+ <text x="91" y="230" text-anchor="middle" fill="#f7d3a6" font-family="Georgia" font-size="16" letter-spacing="4">MAISON</text>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+<defs>
+ <linearGradient id="b" x2="1" y2="1"><stop stop-color="#184e4a"/><stop offset=".55" stop-color="#102c37"/><stop offset="1" stop-color="#091b28"/></linearGradient>
+ <linearGradient id="v" x2="1" y2="1"><stop stop-color="#d0ffc0"/><stop offset=".45" stop-color="#56d9af"/><stop offset="1" stop-color="#168273"/></linearGradient>
+ <filter id="s" x="-40%" y="-40%" width="190%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+ <pattern id="p" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30L30 0" stroke="#80c5b2" stroke-opacity=".18"/></pattern>
+</defs>
+<path d="M0 0h640v420H0z" fill="url(#b)"/><path d="M0 0h640v420H0z" fill="url(#p)"/>
+<g transform="translate(112 38) rotate(-8 190 165)">
+ <rect x="10" y="13" width="379" height="327" rx="9" fill="#051719" opacity=".7" filter="url(#s)"/>
+ <rect width="379" height="327" rx="9" fill="#102e36" stroke="#64a99a" stroke-width="2"/>
+ <path d="M0 237L379 55v91L0 327z" fill="#1d554e"/>
+ <path d="M0 269L379 85v19L0 289z" fill="#64e0b5"/>
+ <path d="M191 33l-69 117h66l-34 90 110-137h-73l39-70z" fill="url(#v)" stroke="#b6f5c6" stroke-width="2"/>
+ <text x="190" y="290" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="36" letter-spacing="10" fill="#d4fbd6">VOLT</text>
+</g></svg>

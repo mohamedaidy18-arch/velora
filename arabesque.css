@@ -34,3 +34,15 @@ body{background-color:var(--paper);background-image:radial-gradient(ellipse at 5
 @media(max-width:760px){.hero{min-height:0}.hero-art{min-height:290px;border-radius:20px 65px 20px 20px}.hero h1{font-size:clamp(38px,9vw,58px)}}
 @media(max-width:480px){.brand{letter-spacing:.7px;font-size:14px}.hero-art{min-height:230px}.floating-icon{width:28px;height:28px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.floating-icon,.hero-art .arabesque-rosette,.service-icon,.service-icon svg{animation:none!important;transform:none!important;transition:none!important}}
+.hero-copy,.section-title,.section>h2,.section>small{translate:0 var(--text-drift,0px)}
+.hero .art-grid,.pricing{background-position:0 var(--bg-drift,0px)}
+.section:not(.pricing){background-image:repeating-linear-gradient(135deg,transparent 0 36px,#b58c4920 37px,transparent 38px 72px);background-size:104px 104px;background-position:0 var(--bg-drift,0px)}
+.case-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px}
+.case-study{overflow:hidden;border-radius:20px;border:1px solid var(--line);background:var(--white);box-shadow:0 9px 24px #263c3018;transition:transform .3s ease,box-shadow .3s ease}
+.case-study:hover{transform:translateY(-5px);box-shadow:0 17px 32px #263c3030}
+.case-study img{display:block;width:100%;height:auto;aspect-ratio:640/420;object-fit:cover}
+.case-body{padding:18px 20px}.case-body h3{font:700 26px Georgia,serif;letter-spacing:2px;margin:8px 0 5px;color:var(--ink)}
+.case-tag{font-size:12px;font-weight:700;color:var(--accent)}.case-body p{color:var(--sub);margin:0;font-size:14px;line-height:1.7}
+html[lang="ar"] .case-en,html[lang="en"] .case-ar{display:none}
+@media(max-width:760px){.case-grid{grid-template-columns:1fr;gap:14px}}
+@media(prefers-reduced-motion:reduce){.hero-copy,.section-title,.section>h2,.section>small{translate:none}.case-study{transition:none}.case-study:hover{transform:none}}
