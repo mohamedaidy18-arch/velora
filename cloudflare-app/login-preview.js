@@ -12,6 +12,8 @@ document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener
  document.getElementById('area').textContent=view.area;
  setPair('panelTitle',view.title);setPair('panelNote',view.note);
 }));
+const initialView=new URLSearchParams(location.search).get('view');
+if(initialView==='admin')document.querySelector('[data-view="admin"]').click();
 document.getElementById('language').addEventListener('click',e=>{
  const root=document.documentElement,arabic=root.lang!=='ar';
  root.lang=arabic?'ar':'en';root.dir=arabic?'rtl':'ltr';e.currentTarget.textContent=arabic?'English':'العربية';

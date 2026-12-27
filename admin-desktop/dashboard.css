@@ -34,3 +34,6 @@ main h1{font-size:clamp(28px,3.4vw,43px);font-weight:700;line-height:1.4}
 dialog{background:#132439;border-color:#355269}input,textarea,select{background:#0a1728;border-color:#29435a}
 @media(max-width:1050px){.console-layout{grid-template-columns:1fr}.console-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){aside{width:auto;padding:14px;border-inline-end:0}.brand{font-size:18px}nav{margin:10px 0}nav button{padding:7px 10px;gap:6px}nav button svg{width:16px;height:16px}.console-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.console-side{grid-template-columns:1fr}.metric-card{padding:12px}.metric-card strong{font-size:25px}.console-panel{padding:12px}main{padding:15px}}
+.entry-preview{display:block;margin:12px 0;padding:10px 12px;border:1px solid #315873;border-radius:10px;color:#8cddff;text-decoration:none;font-size:13px}
+.entry-preview:hover{background:#18354c}
+html[lang=ar] .entry-en,html[lang=en] .entry-ar{display:none}
