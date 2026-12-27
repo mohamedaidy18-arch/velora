@@ -10,5 +10,10 @@ main{max-width:1100px;margin:auto;padding:36px 5% 50px}.intro small,.panel small
 .field{display:flex;align-items:center;gap:12px;border:1px solid #d9c9a9;border-radius:12px;background:#f6edda;color:#72674e;padding:13px;margin:5px 0}.field b{color:#876020}
 .visual-button{text-align:center;border-radius:12px;background:linear-gradient(135deg,#efd49a,#c69a53);color:#173a35;padding:13px;margin-top:13px;font-weight:bold}
 .disclaimer{font-size:13px;color:#596254;line-height:1.8;margin-top:15px}
+.social-divider{display:flex;align-items:center;gap:10px;color:#72674e;font-size:12px;margin:13px 0 8px}
+.social-divider:before,.social-divider:after{content:"";height:1px;background:#d9c9a9;flex:1}
+.social-preview{display:grid;gap:8px}
+.social-preview>div{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #d9c9a9;background:#fffaf0;border-radius:12px;padding:10px;color:#173a35;font-size:14px;font-weight:700}
+.google-mark{font:700 19px Arial;background:conic-gradient(#4285f4 0 35%,#34a853 35% 55%,#fbbc05 55% 75%,#ea4335 75% 90%,#4285f4 90%);color:transparent;background-clip:text}.apple-mark{width:22px;height:22px;fill:#173a35}
 html[lang="ar"] .en,html[lang="en"] .ar{display:none}html[lang="en"] .panel{direction:ltr}
 @media(max-width:700px){.preview{grid-template-columns:1fr}.ornament{min-height:180px}.ornament img{max-height:200px;width:auto;max-width:90%}header{flex-wrap:wrap}.brand{font-size:16px}}
