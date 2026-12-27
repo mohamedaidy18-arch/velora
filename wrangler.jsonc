@@ -1,0 +1,17 @@
+{
+  "name": "velora-studio",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "velora-db",
+      "database_id": "47f9fab8-ebc9-4cb3-9f0c-acf09b4c65c3"
+    }
+  ]
+}

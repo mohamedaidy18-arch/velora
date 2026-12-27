@@ -6,4 +6,3 @@ for(const name of ['index.html','app.js','cloud.js','style.css','theme.css','sig
  fs.mkdirSync(path.dirname(dest),{recursive:true});
  fs.copyFileSync(path.join(__dirname,name),dest);
 }
-fs.writeFileSync(path.join(out,'_routes.json'),JSON.stringify({version:1,include:['/api/*'],exclude:[]}));
