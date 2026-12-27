@@ -46,3 +46,25 @@ html[lang=ar] .en,html[lang=en] .ar{display:none}html[lang=en] .panel,html[lang=
 }
 .portal-next{margin-top:20px;display:flex}
 .portal-next a:hover,.header-actions .studio-link:hover{border-color:var(--cyan);color:white}
+/* Ambient depth and a distinct palette for each workspace. */
+body{--area-light:#66d9ff;--area-tint:#173c56}
+body[data-area=admin]{--area-light:#b5a5ff;--area-tint:#302958}
+.network{isolation:isolate}
+.network:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 50% 50%,var(--area-tint),transparent 70%);
+ transition:background .5s ease;
+}
+.panel{border-color:color-mix(in srgb,var(--area-light) 30%,#284a63);
+ box-shadow:0 16px 45px #0005,inset 0 1px 0 #ffffff10,0 0 30px color-mix(in srgb,var(--area-light) 8%,transparent);
+ transition:border-color .4s,box-shadow .4s;
+}
+.tabs button[aria-pressed=true]{background:var(--area-tint);color:var(--area-light)}
+.orbit-light{transform-box:view-box;transform-origin:300px 197px;animation:orbit-light 18s linear infinite}
+@keyframes orbit-light{to{transform:rotate(360deg)}}
+.network .diagram svg{animation:diagram-float 7s ease-in-out infinite}
+@keyframes diagram-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(prefers-reduced-motion:reduce){
+ .orbit-light,.network .diagram svg{animation:none}
+ .panel,.network:after{transition:none}
+}

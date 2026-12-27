@@ -8,11 +8,13 @@ function setPair(id,values){
 }
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
  const view=labels[button.dataset.view];
+ document.body.dataset.area=button.dataset.view;
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  document.getElementById('area').textContent=view.area;
  setPair('panelTitle',view.title);setPair('panelNote',view.note);
 }));
 const initialView=new URLSearchParams(location.search).get('view');
+document.body.dataset.area='site';
 if(initialView==='admin')document.querySelector('[data-view="admin"]').click();
 document.getElementById('language').addEventListener('click',e=>{
  const root=document.documentElement,arabic=root.lang!=='ar';

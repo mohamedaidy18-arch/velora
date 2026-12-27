@@ -37,3 +37,16 @@ dialog{background:#132439;border-color:#355269}input,textarea,select{background:
 .entry-preview{display:block;margin:12px 0;padding:10px 12px;border:1px solid #315873;border-radius:10px;color:#8cddff;text-decoration:none;font-size:13px}
 .entry-preview:hover{background:#18354c}
 html[lang=ar] .entry-en,html[lang=en] .entry-ar{display:none}
+.metric-card,.console-panel{
+ transform:perspective(900px) rotateX(0deg) rotateY(0deg);
+ transition:transform .25s ease,box-shadow .25s ease;
+}
+@media(hover:hover){
+ .metric-card:hover,.console-panel:hover{
+  transform:perspective(900px) rotateX(1deg) rotateY(-1deg) translateY(-2px);
+  box-shadow:0 12px 28px #03112166,0 0 18px #49caff15;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .metric-card,.console-panel{transform:none!important;transition:none}
+}
