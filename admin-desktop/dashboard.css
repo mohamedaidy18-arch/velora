@@ -1,7 +1,8 @@
 :root{--bg:#070e1b;--panel:#101e30;--line:#233a50;--text:#e5f1fa;--muted:#9db5c8;--accent:#50d5ff;--violet:#ab91ff;--jade:#56e6be}
 body{background:radial-gradient(ellipse at 20% 0,#193454 0,transparent 45%),radial-gradient(ellipse at 90% 80%,#10243e,transparent 50%),var(--bg);color:var(--text)}
 aside{width:235px;background:#091524e8;border-inline-end:1px solid var(--line);padding:26px 16px;box-shadow:0 0 35px #0003}
-.brand{font:700 22px Georgia,serif;letter-spacing:1.3px;color:#a9eaff;padding:5px 8px;text-shadow:0 0 22px #37bbff55}
+.brand{display:flex;align-items:center;gap:9px;font:650 18px "Avenir Next","Segoe UI",Arial,sans-serif;letter-spacing:2px;color:#a9eaff;padding:5px 8px;text-shadow:0 0 22px #37bbff55}
+.brand svg{width:37px;height:37px;flex:none;filter:drop-shadow(0 0 7px #37bbff55)}
 aside #subtitle{padding:0 8px;font-size:13px}nav{gap:5px;margin:30px 0}
 button{background:#12283b;border-color:#28445a;color:var(--text)}
 nav button{display:flex;align-items:center;gap:12px;border-color:transparent;background:transparent;padding:11px 12px;color:var(--muted)}

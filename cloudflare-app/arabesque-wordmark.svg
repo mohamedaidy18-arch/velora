@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 200" role="img" aria-label="Arabesque Creative Studio">
+<defs><linearGradient id="word" x2="1" y2=".3"><stop stop-color="#a7edff"/><stop offset=".55" stop-color="#62c8ff"/><stop offset="1" stop-color="#a58cff"/></linearGradient></defs>
+<svg x="12" y="12" width="176" height="176" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Arabesque contemporary emblem">
+ <defs>
+  <linearGradient id="base" x2="1" y2="1"><stop stop-color="#173e5c"/><stop offset=".55" stop-color="#0c223a"/><stop offset="1" stop-color="#071320"/></linearGradient>
+  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#a2edff"/><stop offset=".45" stop-color="#49c8ff"/><stop offset="1" stop-color="#a38aff"/></linearGradient>
+  <linearGradient id="face" x2="1" y2="1"><stop stop-color="#d1f8ff"/><stop offset=".36" stop-color="#60d9ff"/><stop offset=".72" stop-color="#538fff"/><stop offset="1" stop-color="#a38aff"/></linearGradient>
+ </defs>
+ <rect x="5" y="5" width="230" height="230" rx="48" fill="url(#base)" stroke="url(#edge)" stroke-width="3"/>
+ <path d="M36 190V101Q36 65 74 46l46-26 46 26q38 19 38 55v89" fill="none" stroke="url(#edge)" stroke-opacity=".6" stroke-width="2"/>
+ <path d="M50 185v-80q0-29 31-46l39-22 39 22q31 17 31 46v80" fill="none" stroke="#5dbce8" stroke-opacity=".32" stroke-width="1.5"/>
+ <path d="M58 181l48-108h28l48 108h-25l-10-24H93l-10 24zm44-45h36l-18-42z" fill="#326da6" transform="translate(0 5)" fill-rule="evenodd"/>
+ <path d="M58 181l48-108h28l48 108h-25l-10-24H93l-10 24zm44-45h36l-18-42z" fill="url(#face)" fill-rule="evenodd"/>
+ <path d="M120 44l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#9be9ff"/>
+ <path d="M57 198h126" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<text x="218" y="108" fill="url(#word)" font-family="Avenir Next,Segoe UI,Arial,sans-serif" font-weight="600" font-size="72" letter-spacing="7">ARABESQUE</text>
+<path d="M220 128h90" stroke="#63d3ff" stroke-width="2"/>
+<text x="325" y="135" fill="#83b6d1" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="15" letter-spacing="4">CREATIVE STUDIO</text>
+</svg>

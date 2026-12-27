@@ -9,6 +9,11 @@
 body{background:radial-gradient(ellipse at 85% 0,#23476b38,transparent 44%),var(--paper);color:var(--ink)}
 .header{background:#081423f2;border-bottom:1px solid #2b526a;box-shadow:0 6px 25px #030a1680;backdrop-filter:blur(16px)}
 .header .brand{color:#d4edff;font-family:Georgia,serif}.header nav a,.header .ghost{color:#c4dcee}
+.brand,.header .brand{direction:ltr;gap:10px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-weight:650;letter-spacing:.16em;font-size:clamp(15px,1.5vw,22px)}
+.brand span{color:#c9efff;line-height:1.2}
+.brand .brand-logo{width:42px;height:42px;filter:drop-shadow(0 0 9px #53caff55)}
+.entry-preview-link{color:#8cdeff!important}
+@supports (background-clip:text){.brand span{background:linear-gradient(100deg,#c8f4ff,#71d6ff 60%,#ae9bff);background-clip:text;-webkit-background-clip:text;color:transparent}}
 #palette{background:#142b42;color:#c4e7ff;border-color:#315775}
 .header nav a:hover{color:#58d8ff}.header .brand-logo{filter:drop-shadow(0 0 8px #50caff50)}
 .hero{background:radial-gradient(ellipse at 70% 18%,#235a875e,transparent 45%),radial-gradient(ellipse at 12% 90%,#55417c44,transparent 45%),linear-gradient(135deg,var(--dark),var(--dark2));color:#e8f4ff;min-height:535px}
@@ -44,4 +49,5 @@ html[lang="ar"] .console-en,html[lang="en"] .console-ar{display:none}
 @media(max-width:760px){.hero{min-height:0}.hero-art{min-height:260px}}
 @media(max-width:900px){.studio-strip{grid-template-columns:1fr;padding:20px 5%}}
 @media(max-width:520px){.strip-grid{grid-template-columns:1fr}.strip-card{padding:9px 12px}}
+@media(max-width:480px){.brand,.header .brand{letter-spacing:.08em;font-size:14px}.brand .brand-logo{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){.hero-art .arabesque-rosette{filter:drop-shadow(0 15px 15px #061525aa)}}
