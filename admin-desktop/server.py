@@ -1,4 +1,5 @@
 import argparse
+from contextlib import closing
 import json
 import pathlib
 import sqlite3
@@ -30,7 +31,7 @@ class Database:
 
     def run(self, sql):
         if self.local:
-            with sqlite3.connect(self.local) as connection:
+            with closing(sqlite3.connect(self.local)) as connection, connection:
                 connection.row_factory = sqlite3.Row
                 cursor = connection.execute(sql)
                 return [dict(row) for row in cursor.fetchall()] if cursor.description else []
@@ -89,6 +90,29 @@ def save(db, collection, data):
         raise ValueError("A project ID is required")
 
 
+def seed_team(db):
+    roles = json.loads((ROOT.parent / "team-roles.json").read_text(encoding="utf-8"))
+    members_added = tasks_added = 0
+    for role in roles:
+        name = role["name"] + " (دور مقترح)"
+        matches = db.run("SELECT id FROM team_members WHERE role=" + literal(role["name"]) +
+                         " AND office=" + literal(role["office"]) + " ORDER BY id LIMIT 1")
+        if matches:
+            member_id = matches[0]["id"]
+        else:
+            save(db, "team_members", {"name": name, "role": role["name"], "office": role["office"]})
+            member_id = db.run("SELECT id FROM team_members WHERE name=" + literal(name) +
+                               " AND role=" + literal(role["name"]) + " ORDER BY id DESC LIMIT 1")[0]["id"]
+            members_added += 1
+        for title in role["tasks"]:
+            exists = db.run("SELECT id FROM team_tasks WHERE member_id=" + str(int(member_id)) +
+                            " AND title=" + literal(title) + " LIMIT 1")
+            if not exists:
+                save(db, "team_tasks", {"member_id": member_id, "title": title, "status": "To do"})
+                tasks_added += 1
+    return {"members_added": members_added, "tasks_added": tasks_added}
+
+
 class Handler(BaseHTTPRequestHandler):
     def reply(self, status, body, content_type="application/json; charset=utf-8"):
         raw = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode()
@@ -115,6 +139,12 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(200, (ROOT / name).read_bytes(), mime + "; charset=utf-8")
 
     def do_POST(self):
+        if urlparse(self.path).path == "/api/team-starter":
+            try:
+                self.reply(200, seed_team(self.server.db))
+            except Exception as exc:
+                self.reply(503, {"error": str(exc)})
+            return
         if urlparse(self.path).path != "/api/save":
             self.reply(404, {"error": "Not found"})
             return

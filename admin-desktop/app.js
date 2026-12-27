@@ -3,6 +3,9 @@ const words={
  en:{subtitle:'Studio operations',overview:'Overview',projects:'Projects',team_members:'People & offices',team_tasks:'Tasks',payment_methods:'Payment methods',refresh:'Refresh',add:'Add',edit:'Edit',save:'Save',cancel:'Cancel',empty:'No records yet',loading:'Loading data…',done:'Changes saved',error:'Could not load data',name:'Name',role:'Role',office:'Office',stage:'Stage',progress:'Progress',public_update:'Client update',target_date:'Target date',member_id:'Team member',title:'Task title',status:'Status',due:'Due date',kind:'Type',label:'Label',holder:'Account holder',account:'Payment details',active:'Active',reference:'Reference',interest:'Service',budget:'Budget',details:'Details',new:'Add record',yes:'Yes',no:'No'}
 };
 const fields={projects:['stage','progress','public_update','target_date'],team_members:['name','role','office'],team_tasks:['member_id','title','status','due'],payment_methods:['kind','label','holder','account','active']};
+Object.assign(words.ar,{starter:'إضافة الفريق المقترح وتوزيع المهام',starterDone:'تمت مراجعة الأدوار والمهام',toDo:'لم تبدأ',inProgress:'قيد التنفيذ',doneStatus:'مكتملة'});
+Object.assign(words.en,{starter:'Add proposed team and assign tasks',starterDone:'Team roles and tasks prepared',toDo:'To do',inProgress:'In progress',doneStatus:'Done'});
+const statuses=[['To do','toDo'],['In progress','inProgress'],['Done','doneStatus']];
 let lang='ar',section='overview',data={},editing=null;
 const $=id=>document.getElementById(id), t=k=>words[lang][k]||k;
 function element(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
@@ -19,13 +22,22 @@ function render(){
   root.append(cards);return;
  }
  if(section!=='projects')root.append(button(t('add'),()=>openEditor({})));
+ if(section==='team_members'||section==='team_tasks'){
+  const starter=button(t('starter'),async()=>{
+   starter.disabled=true;
+   try{const r=await fetch('/api/team-starter',{method:'POST'});const result=await r.json();if(!r.ok)throw Error(result.error);
+    await load();$('notice').textContent=t('starterDone')+' · '+result.members_added+' / '+result.tasks_added;
+   }catch(e){$('notice').textContent=e.message}finally{starter.disabled=false}
+  });
+  root.append(starter);
+ }
  const list=element('div',undefined,'list');
  for(const record of data[section]||[]){
   const item=element('article',undefined,'item'),row=element('div',undefined,'row');
   const name=record.name||record.title||record.label||record.reference;
   row.append(element('h2',name),button(t('edit'),()=>openEditor(record)));item.append(row);
   const keys=section==='projects'?['reference','interest','budget','stage','details','public_update','target_date']:fields[section].filter(k=>k!=='name'&&k!=='title'&&k!=='label');
-  for(const key of keys){if(record[key]===null||record[key]===undefined||record[key]==='')continue;let value=record[key];if(key==='member_id')value=(data.team_members||[]).find(m=>m.id===value)?.name||value;if(key==='active')value=t(value?'yes':'no');item.append(element('p',t(key)+' · '+value))}
+  for(const key of keys){if(record[key]===null||record[key]===undefined||record[key]==='')continue;let value=record[key];if(key==='member_id')value=(data.team_members||[]).find(m=>m.id===value)?.name||value;if(key==='active')value=t(value?'yes':'no');if(key==='status')value=t(statuses.find(([v])=>v===value)?.[1]||value);item.append(element('p',t(key)+' · '+value))}
   if(section==='projects'){const bar=element('div',undefined,'bar'),fill=element('i');fill.style.width=Math.max(0,Math.min(100,Number(record.progress)||0))+'%';bar.append(fill);item.append(element('p',t('progress')+' · '+record.progress+'%'),bar)}
   list.append(item);
  }
@@ -35,13 +47,13 @@ function openEditor(record){
  editing=record;$('formTitle').textContent=t(record.id?'edit':'new');$('fields').replaceChildren();$('formError').textContent='';
  for(const key of fields[section]){
   const label=element('label',t(key));let input;
-  if(key==='member_id'||key==='active'){
+  if(key==='member_id'||key==='active'||key==='status'){
    input=element('select');
-   const options=key==='member_id'?[['','—'],...(data.team_members||[]).map(m=>[m.id,m.name])]:[[1,t('yes')],[0,t('no')]];
+   const options=key==='member_id'?[['','—'],...(data.team_members||[]).map(m=>[m.id,m.name])]:key==='status'?statuses.map(([v,k])=>[v,t(k)]):[[1,t('yes')],[0,t('no')]];
    for(const [value,text] of options){const opt=element('option',text);opt.value=value;input.append(opt)}
   }else if(key==='public_update'){input=element('textarea')}
   else{input=element('input');input.type=key==='progress'?'number':['due','target_date'].includes(key)?'date':'text';if(key==='progress'){input.min=0;input.max=100}}
-  input.name=key;input.value=record[key]??(key==='active'?1:'');
+  input.name=key;input.value=record[key]??(key==='active'?1:key==='status'?'To do':'');
   if(['name','role','office','title','label','kind','holder','account','stage','status','progress'].includes(key))input.required=true;
   label.append(input);$('fields').append(label);
  }

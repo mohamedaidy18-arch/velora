@@ -1,0 +1,8 @@
+[
+ {"name":"مدير المشاريع","nameEn":"Project Manager","office":"إدارة المشاريع","officeEn":"Project Operations","tasks":["تحديد نطاق المشروع والمواعيد","توزيع المهام على الفريق","مراجعة تقدم المشروع مع العميل"],"tasksEn":["Define project scope and dates","Assign work to the team","Review progress with the client"]},
+ {"name":"مصمم الهوية","nameEn":"Brand Designer","office":"التصميم","officeEn":"Design","tasks":["إعداد اتجاه الهوية البصرية","تصميم الشعار ولوحة الألوان","تجهيز ملفات الهوية للتسليم"],"tasksEn":["Develop the visual direction","Design the logo and palette","Prepare identity assets"]},
+ {"name":"مصمم المحتوى","nameEn":"Content Designer","office":"التصميم","officeEn":"Design","tasks":["تخطيط تصاميم المنشورات","إنتاج قوالب التواصل الاجتماعي","مراجعة مقاسات الملفات"],"tasksEn":["Plan post designs","Create social templates","Review asset dimensions"]},
+ {"name":"كاتب المحتوى","nameEn":"Copywriter","office":"المحتوى","officeEn":"Content","tasks":["جمع متطلبات نبرة العلامة","كتابة نصوص المنشورات","مراجعة النصوص العربية والإنجليزية"],"tasksEn":["Define the brand voice","Write post copy","Review Arabic and English copy"]},
+ {"name":"مسؤول التسويق","nameEn":"Marketing Specialist","office":"التسويق","officeEn":"Marketing","tasks":["تحديد الجمهور والقنوات","إعداد خطة الحملة","تجهيز تقرير الأداء"],"tasksEn":["Identify audiences and channels","Prepare the campaign plan","Prepare the performance report"]},
+ {"name":"مراجع الجودة","nameEn":"Quality Reviewer","office":"المراجعة","officeEn":"Review","tasks":["مراجعة اتساق الهوية","مراجعة مخرجات المشروع","تأكيد جاهزية ملفات التسليم"],"tasksEn":["Review brand consistency","Review project deliverables","Confirm handover readiness"]}
+]

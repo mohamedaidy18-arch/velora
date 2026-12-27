@@ -46,3 +46,10 @@ body{background-color:var(--paper);background-image:radial-gradient(ellipse at 5
 html[lang="ar"] .case-en,html[lang="en"] .case-ar{display:none}
 @media(max-width:760px){.case-grid{grid-template-columns:1fr;gap:14px}}
 @media(prefers-reduced-motion:reduce){.hero-copy,.section-title,.section>h2,.section>small{translate:none}.case-study{transition:none}.case-study:hover{transform:none}}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.team-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 8px 22px #263c3012}
+.team-number{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--dark2),var(--dark));color:var(--lime);font:700 13px Georgia,serif;box-shadow:0 3px 0 var(--glow)}
+.team-card h3{margin:12px 0 3px;font-size:21px}.team-office{color:var(--accent);font-size:13px;margin:0}.team-card ul{padding-inline-start:20px;color:var(--sub);font-size:14px;line-height:1.9;margin:9px 0 0}
+html[lang="ar"] .team-en,html[lang="en"] .team-ar{display:none}
+@media(max-width:900px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.team-grid{grid-template-columns:1fr}}
