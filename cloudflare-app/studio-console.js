@@ -11,8 +11,8 @@
   const title=make('h2');label(title,'نظرة على الاستوديو','Studio overview');heading.append(small,title);
   const grid=make('div','strip-grid');
   const entries=[
-   ['#services','الخدمات','Services',typeof services!=='undefined'?services.length:null],
-   ['#plans','الباقات','Packages',typeof plans!=='undefined'?plans.length:null],
+   ['#services','الخدمات','Services',document.querySelectorAll('#serviceGrid .card').length],
+   ['#plans','الباقات','Packages',document.querySelectorAll('#planGrid .plan').length],
    ['#team','أدوار الفريق المقترحة','Proposed team roles',null]
   ];
   const numbers=[];

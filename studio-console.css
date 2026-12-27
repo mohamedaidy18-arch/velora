@@ -9,6 +9,7 @@
 body{background:radial-gradient(ellipse at 85% 0,#23476b38,transparent 44%),var(--paper);color:var(--ink)}
 .header{background:#081423f2;border-bottom:1px solid #2b526a;box-shadow:0 6px 25px #030a1680;backdrop-filter:blur(16px)}
 .header .brand{color:#d4edff;font-family:Georgia,serif}.header nav a,.header .ghost{color:#c4dcee}
+#palette{background:#142b42;color:#c4e7ff;border-color:#315775}
 .header nav a:hover{color:#58d8ff}.header .brand-logo{filter:drop-shadow(0 0 8px #50caff50)}
 .hero{background:radial-gradient(ellipse at 70% 18%,#235a875e,transparent 45%),radial-gradient(ellipse at 12% 90%,#55417c44,transparent 45%),linear-gradient(135deg,var(--dark),var(--dark2));color:#e8f4ff;min-height:535px}
 .hero:before,.hero:after{opacity:.28}
