@@ -1,0 +1,146 @@
+import argparse
+import json
+import pathlib
+import sqlite3
+import subprocess
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse
+
+ROOT = pathlib.Path(__file__).resolve().parent
+APP = ROOT.parent / "cloudflare-app"
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS projects (id INTEGER PRIMARY KEY AUTOINCREMENT, reference TEXT UNIQUE NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL, interest TEXT NOT NULL, budget TEXT NOT NULL, details TEXT NOT NULL, stage TEXT NOT NULL DEFAULT 'New', progress INTEGER NOT NULL DEFAULT 0, public_update TEXT NOT NULL DEFAULT '', target_date TEXT, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS team_members (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, role TEXT NOT NULL, office TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS team_tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, member_id INTEGER REFERENCES team_members(id), title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'To do', due TEXT);
+CREATE TABLE IF NOT EXISTS payment_methods (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, label TEXT NOT NULL, holder TEXT NOT NULL, account TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1);
+"""
+
+
+def literal(value):
+    if value is None:
+        return "NULL"
+    if isinstance(value, int):
+        return str(value)
+    return "CAST(X'" + str(value).encode("utf-8").hex() + "' AS TEXT)"
+
+
+class Database:
+    def __init__(self, local):
+        self.local = local
+
+    def run(self, sql):
+        if self.local:
+            with sqlite3.connect(self.local) as connection:
+                connection.row_factory = sqlite3.Row
+                cursor = connection.execute(sql)
+                return [dict(row) for row in cursor.fetchall()] if cursor.description else []
+        cli = APP / "node_modules" / "wrangler" / "bin" / "wrangler.js"
+        if not cli.exists():
+            raise RuntimeError("Install the Cloudflare app dependencies with npm install first.")
+        result = subprocess.run(
+            ["node", str(cli), "d1", "execute", "velora-db", "--remote", "--json", "--command", sql],
+            cwd=APP, capture_output=True, text=True, encoding="utf-8", timeout=90
+        )
+        if result.returncode:
+            raise RuntimeError("Cloudflare D1 command failed. Check the Wrangler terminal session.")
+        try:
+            payload = json.loads(result.stdout)
+            return payload[0].get("results", [])
+        except (ValueError, IndexError, AttributeError):
+            raise RuntimeError("Unexpected D1 response.")
+
+    def initialize(self):
+        for statement in SCHEMA.split(";"):
+            if statement.strip():
+                self.run(statement)
+
+
+def save(db, collection, data):
+    fields = {
+        "projects": ("stage", "progress", "public_update", "target_date"),
+        "team_members": ("name", "role", "office"),
+        "team_tasks": ("member_id", "title", "status", "due"),
+        "payment_methods": ("kind", "label", "holder", "account", "active"),
+    }
+    if collection not in fields or not isinstance(data, dict):
+        raise ValueError("Invalid collection")
+    values = {}
+    for key in fields[collection]:
+        if key not in data:
+            continue
+        value = data[key]
+        if key in ("progress", "member_id", "active"):
+            value = None if value in ("", None) else int(value)
+            if key == "progress" and (value is None or not 0 <= value <= 100):
+                raise ValueError("Progress must be between 0 and 100")
+        else:
+            value = str(value or "").strip()[:3000]
+        values[key] = value
+    if not values:
+        raise ValueError("No fields supplied")
+    record_id = int(data.get("id") or 0)
+    if record_id:
+        assignments = ", ".join(key + "=" + literal(value) for key, value in values.items())
+        db.run("UPDATE " + collection + " SET " + assignments + " WHERE id=" + str(record_id))
+    elif collection != "projects":
+        db.run("INSERT INTO " + collection + " (" + ",".join(values) + ") VALUES (" +
+               ",".join(literal(value) for value in values.values()) + ")")
+    else:
+        raise ValueError("A project ID is required")
+
+
+class Handler(BaseHTTPRequestHandler):
+    def reply(self, status, body, content_type="application/json; charset=utf-8"):
+        raw = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def do_GET(self):
+        path = urlparse(self.path).path
+        if path == "/api/overview":
+            try:
+                tables = ("projects", "team_members", "team_tasks", "payment_methods")
+                self.reply(200, {table: self.server.db.run("SELECT * FROM " + table + " ORDER BY id DESC") for table in tables})
+            except Exception as exc:
+                self.reply(503, {"error": str(exc)})
+            return
+        files = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"), "/style.css": ("style.css", "text/css")}
+        if path not in files:
+            self.reply(404, {"error": "Not found"})
+            return
+        name, mime = files[path]
+        self.reply(200, (ROOT / name).read_bytes(), mime + "; charset=utf-8")
+
+    def do_POST(self):
+        if urlparse(self.path).path != "/api/save":
+            self.reply(404, {"error": "Not found"})
+            return
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 20000:
+                raise ValueError("Invalid request size")
+            data = json.loads(self.rfile.read(size))
+            save(self.server.db, data["collection"], data["record"])
+            self.reply(200, {"ok": True})
+        except (ValueError, KeyError, TypeError) as exc:
+            self.reply(400, {"error": str(exc)})
+        except Exception as exc:
+            self.reply(503, {"error": str(exc)})
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--local", help="Use a local SQLite file for development")
+    parser.add_argument("--initialize", action="store_true", help="Create missing business tables")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    db = Database(args.local)
+    if args.initialize or args.local:
+        db.initialize()
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    server.db = db
+    print(f"VELORA workspace: http://127.0.0.1:{args.port}", flush=True)
+    server.serve_forever()
