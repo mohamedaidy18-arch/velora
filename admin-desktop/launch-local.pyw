@@ -10,7 +10,7 @@ import webbrowser
 root = pathlib.Path(__file__).resolve().parent
 data = pathlib.Path(os.environ.get("LOCALAPPDATA", pathlib.Path.home())) / "Arabesque"
 data.mkdir(parents=True, exist_ok=True)
-port = 8767
+port = 8768
 url = f"http://127.0.0.1:{port}/"
 
 def running():

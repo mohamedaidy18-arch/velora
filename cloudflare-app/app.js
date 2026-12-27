@@ -96,7 +96,7 @@ palette.value=localStorage.getItem('nexoraPalette')||'cobalt';
 if(!palette.value)palette.value='cobalt';
 document.documentElement.dataset.palette=palette.value;
 palette.onchange=()=>{document.documentElement.dataset.palette=palette.value;localStorage.setItem('nexoraPalette',palette.value)};
-let mode=localStorage.getItem('nexoraMode')||'light';
+let mode=localStorage.getItem('nexoraMode')||'dark';
 document.documentElement.dataset.mode=mode;
 el('mode').onclick=()=>{mode=mode==='light'?'dark':'light';document.documentElement.dataset.mode=mode;localStorage.setItem('nexoraMode',mode);el('mode').setAttribute('aria-pressed',String(mode==='dark'))};
 const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');observer.unobserve(e.target)}}),{threshold:0.12}):null;

@@ -145,7 +145,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.reply(503, {"error": str(exc)})
             return
         files = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
-                 "/planning.js": ("planning.js", "text/javascript"), "/style.css": ("style.css", "text/css")}
+                 "/planning.js": ("planning.js", "text/javascript"), "/dashboard.js": ("dashboard.js", "text/javascript"),
+                 "/dashboard.css": ("dashboard.css", "text/css"), "/style.css": ("style.css", "text/css")}
         if path not in files:
             self.reply(404, {"error": "Not found"})
             return

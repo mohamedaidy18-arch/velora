@@ -1,0 +1,35 @@
+:root{--bg:#070e1b;--panel:#101e30;--line:#233a50;--text:#e5f1fa;--muted:#9db5c8;--accent:#50d5ff;--violet:#ab91ff;--jade:#56e6be}
+body{background:radial-gradient(ellipse at 20% 0,#193454 0,transparent 45%),radial-gradient(ellipse at 90% 80%,#10243e,transparent 50%),var(--bg);color:var(--text)}
+aside{width:235px;background:#091524e8;border-inline-end:1px solid var(--line);padding:26px 16px;box-shadow:0 0 35px #0003}
+.brand{font:700 22px Georgia,serif;letter-spacing:1.3px;color:#a9eaff;padding:5px 8px;text-shadow:0 0 22px #37bbff55}
+aside #subtitle{padding:0 8px;font-size:13px}nav{gap:5px;margin:30px 0}
+button{background:#12283b;border-color:#28445a;color:var(--text)}
+nav button{display:flex;align-items:center;gap:12px;border-color:transparent;background:transparent;padding:11px 12px;color:var(--muted)}
+nav button svg{width:20px;height:20px;flex:none}
+nav button.active,nav button:hover{background:linear-gradient(100deg,#12334a,#17314b);border-color:#2c5873;color:#70ddff;box-shadow:inset 3px 0 #50d5ff}
+main{padding:clamp(18px,3vw,42px);max-width:1700px}
+main>header{padding-bottom:15px;border-bottom:1px solid var(--line)}
+main>header small,.panel-heading small{font:700 10px Arial;letter-spacing:1.6px;color:var(--accent);direction:ltr}
+main h1{font-size:clamp(28px,3.4vw,43px);font-weight:700;line-height:1.4}
+#notice{margin:7px 0;min-height:0;font-size:13px}#notice:empty{display:none}
+#content{margin-top:20px}
+.console-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.metric-card,.console-panel,.card,.item{border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#14263bea,#0d1929ef);box-shadow:0 9px 25px #0003}
+.metric-card{position:relative;padding:16px 18px;overflow:hidden;border-top:2px solid var(--metric)}
+.metric-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--metric) 17%,transparent),transparent 70%)}
+.metric-card p{font-size:13px;color:var(--muted)}.metric-card strong{display:block;font-size:34px;color:var(--metric);line-height:1.35}
+.console-layout{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(220px,1fr);gap:15px;align-items:start}
+.console-main,.console-side{display:grid;gap:15px;min-width:0}
+.console-panel{padding:17px;min-width:0}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.panel-heading h2{font-size:19px;line-height:1.5}.console-panel>p{color:var(--muted);font-size:14px}
+.studio-map{width:100%;height:auto;display:block;border:1px solid #28506a;border-radius:13px;margin-bottom:12px;box-shadow:inset 0 0 20px #0c3650}
+.progress-row{margin:14px 0}.progress-row .row{font-size:13px;color:var(--muted)}.progress-row b{color:var(--accent)}
+.bar{background:#20354b;height:8px}.bar i{background:linear-gradient(90deg,#3ccaff,#a687ff)}
+.task-donut{height:125px;width:125px;border-radius:50%;display:grid;place-items:center;margin:15px auto;position:relative;box-shadow:0 0 24px #52c7ff22}
+.task-donut:before{content:"";position:absolute;inset:15px;border-radius:50%;background:#112237}.task-donut strong{position:relative;font-size:25px}
+.task-legend p{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:7px 0}.task-legend p:before{content:"";width:9px;height:9px;background:var(--dot);border-radius:50%}.task-legend b{margin-inline-start:auto;color:var(--text)}
+.upcoming-task{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start;margin:7px 0;font-size:13px}
+.upcoming-task small{font-size:10px;letter-spacing:0;direction:ltr}.console-panel>button{margin-top:8px}
+dialog{background:#132439;border-color:#355269}input,textarea,select{background:#0a1728;border-color:#29435a}
+@media(max-width:1050px){.console-layout{grid-template-columns:1fr}.console-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){aside{width:auto;padding:14px;border-inline-end:0}.brand{font-size:18px}nav{margin:10px 0}nav button{padding:7px 10px;gap:6px}nav button svg{width:16px;height:16px}.console-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.console-side{grid-template-columns:1fr}.metric-card{padding:12px}.metric-card strong{font-size:25px}.console-panel{padding:12px}main{padding:15px}}

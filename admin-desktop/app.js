@@ -16,14 +16,10 @@ function render(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  $('subtitle').textContent=t('subtitle');$('language').textContent=lang==='ar'?'English':'العربية';
  $('refresh').textContent=t('refresh');$('title').textContent=t(section);$('nav').replaceChildren();
- for(const key of ['overview','calendar',...Object.keys(fields)]){const b=button(t(key),()=>{section=key;render()});if(key===section)b.className='active';$('nav').append(b)}
+ for(const key of ['overview','calendar',...Object.keys(fields)]){const b=button(t(key),()=>{section=key;render()});b.prepend(navIcon(key));if(key===section){b.className='active';b.setAttribute('aria-current','page')}$('nav').append(b)}
  const root=$('content');root.replaceChildren();
  if(section==='calendar'){renderCalendar(root);return}
- if(section==='overview'){
-  const cards=element('div',undefined,'cards');
-  for(const key of Object.keys(fields)){const card=element('div',undefined,'card');card.append(element('p',t(key)),element('div',String((data[key]||[]).length),'number'),button(t('edit'),()=>{section=key;render()}));cards.append(card)}
-  root.append(cards);return;
- }
+ if(section==='overview'){renderDashboard(root);return}
  if(section!=='projects')root.append(button(t('add'),()=>openEditor(section==='team_tasks'?{project_id:taskFilters.project}:{})));
  if(section==='team_members'||section==='team_tasks'){
   const starter=button(t('starter'),async()=>{
