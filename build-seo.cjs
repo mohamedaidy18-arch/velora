@@ -24,7 +24,7 @@ function page(lang,sub){
  html=html.replace('<div class="extras-grid" id="extrasGrid"></div>','<div class="extras-grid" id="extrasGrid">'+extras+'</div>');
  const links='<div class="language-links"><a href="'+prefix+'ar/" lang="ar">العربية</a> <a href="'+prefix+'en/" lang="en">English</a></div>';
  html=html.replace('</header>',links+'</header>');
- if(sub)html=html.replace(/(src|href)="(style\.css|theme\.css|signature\.css|logo\.svg|app\.js|tracking\.js|payments\.js|admin\.html|ops\.html)"/g,'$1="../$2"');
+ if(sub)html=html.replace(/(src|href)="(style\.css|theme\.css|signature\.css|arabesque\.css|arabesque\.js|arabesque-art\.svg|logo\.svg|app\.js|tracking\.js|payments\.js|admin\.html|ops\.html)"/g,'$1="../$2"');
  if(base){
   const url=base+'/'+(sub?lang+'/':'ar/');
   const tags='<link rel="canonical" href="'+url+'"><link rel="alternate" hreflang="ar" href="'+base+'/ar/"><link rel="alternate" hreflang="en" href="'+base+'/en/"><link rel="alternate" hreflang="x-default" href="'+base+'/">';
