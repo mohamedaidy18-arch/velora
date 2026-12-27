@@ -39,3 +39,10 @@ html[lang=ar] .en,html[lang=en] .ar{display:none}html[lang=en] .panel,html[lang=
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.network{min-height:0}.diagram svg{max-height:280px}.heading{align-items:start;flex-direction:column}.panel{order:-1}}
 @media(max-width:480px){.topbar{padding:10px 4%}.brand{gap:7px;font-size:13px}.brand img{width:34px;height:34px}.header-actions{gap:7px}.header-actions a{font-size:12px}button{padding:7px 10px}main{padding:20px 4%}.workspace{gap:10px}.network-top,.network-bottom{padding:12px}.panel{padding:18px}}
 @media(prefers-reduced-motion:reduce){.connections{animation:none}}
+.header-actions .studio-link,.portal-next a{
+ display:inline-flex;align-items:center;gap:8px;border:1px solid #39779b;
+ border-radius:10px;padding:9px 15px;background:linear-gradient(135deg,#193d58,#11263e);
+ color:#bdeaff;font-weight:600;
+}
+.portal-next{margin-top:20px;display:flex}
+.portal-next a:hover,.header-actions .studio-link:hover{border-color:var(--cyan);color:white}
