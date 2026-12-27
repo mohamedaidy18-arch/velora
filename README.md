@@ -1,4 +1,4 @@
-# VELORA | فيلورا
+# ARABESQUE | أرابيسك
 
 Bilingual creative studio website. Static public edition. The project brief is downloaded locally.
 

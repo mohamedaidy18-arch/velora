@@ -1,4 +1,4 @@
-# VELORA على Cloudflare Pages وD1
+# ARABESQUE على Cloudflare Pages وD1
 
 هذا الفرع مخصص لـ Cloudflare Pages. خطة Workers Free وD1 Free لها حدود استخدام.
 

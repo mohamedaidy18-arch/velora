@@ -2,14 +2,14 @@
 const fs=require('fs'),path=require('path'),root=__dirname;
 const source=fs.readFileSync(path.join(root,'app.js'),'utf8');
 const data=new Function(source.slice(0,source.indexOf('let lang='))+'; return {t,plans,services,extras}')();
-Object.assign(data.t.ar,{headline:'نصمم حضور علامتك',accent:'ليُرى ويُتذكر.',intro:'فيلورا استوديو للهوية البصرية والمحتوى والتسويق. استكشف الخدمات والباقات وجهّز ملخص مشروعك.',studio:'فيلورا · استوديو إبداعي'});
-Object.assign(data.t.en,{headline:'A brand worth',accent:'remembering.',intro:'Velora is a creative studio for brand identity, content and marketing. Explore services and packages and prepare your project brief.',studio:'Velora Creative Studio'});
+Object.assign(data.t.ar,{headline:'نصمم حضور علامتك',accent:'ليُرى ويُتذكر.',intro:'أرابيسك استوديو للهوية البصرية والمحتوى والتسويق. استكشف الخدمات والباقات وجهّز ملخص مشروعك.',studio:'أرابيسك · استوديو إبداعي'});
+Object.assign(data.t.en,{headline:'A brand worth',accent:'remembering.',intro:'Arabesque is a creative studio for brand identity, content and marketing. Explore services and packages and prepare your project brief.',studio:'Arabesque Creative Studio'});
 const base=(process.argv[2]||'').replace(/\/$/,'');
 if(base&&!/^https?:\/\/[^/]+(?:\/[^?#]*)?$/.test(base))throw Error('Pass the public site URL');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const template=fs.readFileSync(path.join(root,'home.template.html'),'utf8');
-const titles={ar:'فيلورا | تصميم الهوية البصرية والمحتوى والتسويق',en:'Velora | Brand Identity, Content and Marketing Studio'};
-const desc={ar:'استوديو فيلورا لتصميم الهويات البصرية والمحتوى والحملات التسويقية. استعرض الخدمات والباقات واطلب مشروعك.',en:'Velora is a creative studio for brand identity, social content and digital marketing. Explore services and request a project.'};
+const titles={ar:'أرابيسك | تصميم الهوية البصرية والمحتوى والتسويق',en:'Arabesque | Brand Identity, Content and Marketing Studio'};
+const desc={ar:'استوديو أرابيسك لتصميم الهويات البصرية والمحتوى والحملات التسويقية. استعرض الخدمات والباقات واطلب مشروعك.',en:'Arabesque is a creative studio for brand identity, social content and digital marketing. Explore services and request a project.'};
 function page(lang,sub){
  const d=data.t[lang],i=lang==='ar'?0:1,prefix=sub?'../':'';
  let html=template.replace(/<html lang="[^"]*" dir="[^"]*">/,'<html lang="'+lang+'" dir="'+(i?'ltr':'rtl')+'">')
@@ -28,7 +28,7 @@ function page(lang,sub){
  if(base){
   const url=base+'/'+(sub?lang+'/':'ar/');
   const tags='<link rel="canonical" href="'+url+'"><link rel="alternate" hreflang="ar" href="'+base+'/ar/"><link rel="alternate" hreflang="en" href="'+base+'/en/"><link rel="alternate" hreflang="x-default" href="'+base+'/">';
-  const ld={'@context':'https://schema.org','@type':'ProfessionalService',name:'VELORA',alternateName:'فيلورا',url:base+'/',description:desc[lang]};
+  const ld={'@context':'https://schema.org','@type':'ProfessionalService',name:'ARABESQUE',alternateName:'أرابيسك',url:base+'/',description:desc[lang]};
   html=html.replace('</head>',tags+'<script type="application/ld+json">'+JSON.stringify(ld)+'</script></head>');
  }
  return html;
