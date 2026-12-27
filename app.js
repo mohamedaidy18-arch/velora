@@ -1,3 +1,4 @@
+const appScriptUrl=document.currentScript.src;
 const plans = [
  {name:'Starter',egp:7500,usd:180,items:[['8 تصاميم منشورات شهريًا','8 designed posts monthly'],['نصوص للمنشورات','Post captions'],['خطة محتوى لمنصة واحدة','Content plan for one platform'],['جولة تعديل واحدة','One revision round']]},
  {name:'Pro',egp:14500,usd:350,featured:true,items:[['12 منشورًا و4 قصص','12 posts and 4 stories'],['منصتان وخطة نشر','Two platforms and publishing plan'],['تقرير أداء شهري','Monthly performance report'],['جولتا تعديل','Two revision rounds']]},
@@ -77,8 +78,9 @@ function render(){
 el('language').onclick=()=>{
  const next=lang==='ar'?'en':'ar';
  if(location.protocol!=='file:'){
-  const base=location.pathname.replace(/(?:ar|en)\/(?:index\.html)?$/,'').replace(/index\.html$/,'');
-  location.href=location.origin+base+next+'/'+location.hash;return
+  const siteRoot=new URL('.',appScriptUrl);
+  const destination=new URL(next+'/',siteRoot);
+  destination.hash=location.hash;location.href=destination.href;return
  }
  lang=next;render()
 };

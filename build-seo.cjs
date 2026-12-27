@@ -24,9 +24,9 @@ function page(lang,sub){
  html=html.replace('<div class="extras-grid" id="extrasGrid"></div>','<div class="extras-grid" id="extrasGrid">'+extras+'</div>');
  const links='<div class="language-links"><a href="'+prefix+'ar/" lang="ar">العربية</a> <a href="'+prefix+'en/" lang="en">English</a></div>';
  html=html.replace('</header>',links+'</header>');
- if(sub)html=html.replace(/(src|href)="(style\.css|theme\.css|signature\.css|arabesque\.css|arabesque\.js|portfolio\.js|team\.js|studio-console\.css|studio-console\.js|arabesque-art\.svg|logo\.svg|app\.js|tracking\.js|payments\.js|admin\.html|ops\.html)"/g,'$1="../$2"');
+ if(sub)html=html.replace(/(src|href)="(style\.css|theme\.css|signature\.css|arabesque\.css|arabesque\.js|portfolio\.js|team\.js|studio-console\.css|studio-console\.js|arabesque-art\.svg|logo\.svg|app\.js|depth\.css|depth\.js|login-preview\.html(?:\?view=site)?|tracking\.js|payments\.js|admin\.html|ops\.html)"/g,'$1="../$2"');
  if(base){
-  const url=base+'/'+(sub?lang+'/':'ar/');
+  const url=base+'/'+(sub?lang+'/':'');
   const tags='<link rel="canonical" href="'+url+'"><link rel="alternate" hreflang="ar" href="'+base+'/ar/"><link rel="alternate" hreflang="en" href="'+base+'/en/"><link rel="alternate" hreflang="x-default" href="'+base+'/">';
   const ld={'@context':'https://schema.org','@type':'ProfessionalService',name:'ARABESQUE',alternateName:'أرابيسك',url:base+'/',description:desc[lang]};
   html=html.replace('</head>',tags+'<script type="application/ld+json">'+JSON.stringify(ld)+'</script></head>');
@@ -34,9 +34,10 @@ function page(lang,sub){
  return html;
 }
 fs.writeFileSync(path.join(root,'index.html'),page('ar',false));
+fs.writeFileSync(path.join(root,'studio.html'),page('ar',false));
 for(const lang of ['ar','en']){const dir=path.join(root,lang);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),page(lang,true))}
 fs.writeFileSync(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\n'+(base?'Sitemap: '+base+'/sitemap.xml\n':''));
 if(base){
- const urls=['/ar/','/en/'].map(p=>'<url><loc>'+base+p+'</loc></url>').join('');
+ const urls=['/','/studio.html','/portal.html','/ar/','/en/'].map(p=>'<url><loc>'+base+p+'</loc></url>').join('');
  fs.writeFileSync(path.join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>');
 }
