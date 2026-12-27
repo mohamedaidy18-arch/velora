@@ -1,0 +1,11 @@
+{
+  "name": "velora-studio",
+  "private": true,
+  "scripts": {
+    "build": "node build-cloudflare.cjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
