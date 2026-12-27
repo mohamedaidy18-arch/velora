@@ -1,0 +1,26 @@
+/* Studio lighting and perspective for the public interface. */
+.hero-art,.card,.plan,.extra,.case-study,.team-card,.strip-card,.step,.panel,.network{
+ transform-style:preserve-3d;
+}
+.hero-art{box-shadow:0 24px 60px #030b1980,inset 0 0 35px #37b9ff18}
+.hero-art .art-grid{background-size:32px 32px}
+.card,.plan,.extra,.case-study,.team-card,.strip-card,.step{
+ --depth-x:0deg;--depth-y:0deg;
+ transform:perspective(900px) rotateX(var(--depth-x)) rotateY(var(--depth-y));
+ transition:transform .22s ease-out,box-shadow .22s ease-out,border-color .22s ease-out;
+}
+.card:hover,.plan:hover,.extra:hover,.case-study:hover,.team-card:hover,.strip-card:hover,.step:hover{
+ border-color:#57caff;box-shadow:0 14px 32px #05122566,0 0 20px #40b9ff18;
+}
+.card .service-icon,.team-number,.case-body h3{transform-style:preserve-3d}
+.network .diagram{perspective:850px}
+.network .diagram svg{
+ --depth-x:0deg;--depth-y:0deg;
+ transform:rotateX(var(--depth-x)) rotateY(var(--depth-y));
+ transition:transform .25s ease-out;
+}
+@media(prefers-reduced-motion:reduce){
+ .card,.plan,.extra,.case-study,.team-card,.strip-card,.step,.network .diagram svg{
+  transform:none!important;transition:none!important;
+ }
+}
