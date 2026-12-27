@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>أرابيسك | معاينة واجهة الدخول</title>
+ <link rel="icon" href="logo.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="login-preview.css">
+</head>
+<body>
+ <header>
+  <a class="brand" href="./"><img src="logo.svg" alt=""><span>ARABESQUE</span></a>
+  <div class="actions"><a href="./"><span class="ar">العودة للموقع</span><span class="en">Back to site</span></a><button id="language" type="button">English</button></div>
+ </header>
+ <main>
+  <div class="intro">
+   <small>ARABESQUE / INTERFACE PREVIEW</small>
+   <h1><span class="ar">معاينة واجهة الدخول</span><span class="en">Login interface preview</span></h1>
+   <p><span class="ar">اختر تصميم واجهة الموقع أو واجهة الإدارة لمعاينته.</span><span class="en">Choose the website or administration design to preview it.</span></p>
+  </div>
+  <div class="tabs" aria-label="Interface preview">
+   <button type="button" data-view="site" aria-pressed="true"><span class="ar">واجهة الموقع</span><span class="en">Website</span></button>
+   <button type="button" data-view="admin" aria-pressed="false"><span class="ar">واجهة الإدارة</span><span class="en">Administration</span></button>
+  </div>
+  <section class="preview" aria-label="Visual design preview">
+   <div class="ornament"><img src="arabesque-art.svg" alt=""></div>
+   <div class="panel">
+    <img class="emblem" src="logo.svg" alt="">
+    <small id="eyebrow">CLIENT AREA</small>
+    <h2 id="panelTitle"><span class="ar">مرحبًا بك في أرابيسك</span><span class="en">Welcome to Arabesque</span></h2>
+    <p id="panelNote"><span class="ar">تصميم مقترح لواجهة دخول العملاء.</span><span class="en">Proposed customer entry interface.</span></p>
+    <div class="field" aria-hidden="true"><b>✉</b><span class="ar">البريد الإلكتروني</span><span class="en">Email address</span></div>
+    <div class="field" aria-hidden="true"><b>◇</b><span class="ar">كلمة المرور</span><span class="en">Password</span></div>
+    <div class="visual-button" aria-hidden="true"><span class="ar">تسجيل الدخول</span><span class="en">Sign in</span></div>
+   </div>
+  </section>
+  <p class="disclaimer"><span class="ar">معاينة بصرية فقط. هذه الصفحة لا تستقبل بيانات الدخول ولا تتيح تسجيل الدخول.</span><span class="en">Visual preview only. This page does not collect credentials or sign users in.</span></p>
+ </main>
+ <script src="login-preview.js" defer></script>
+</body></html>
