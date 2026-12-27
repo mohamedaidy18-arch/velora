@@ -68,9 +68,14 @@
     <div class="panel-top"><img src="logo.svg" alt=""><span class="tag" id="area">CLIENT AREA</span></div>
     <h2 id="panelTitle"><span class="ar">مرحبًا بك في أرابيسك</span><span class="en">Welcome to Arabesque</span></h2>
     <p id="panelNote"><span class="ar">معاينة تصميم بوابة الدخول للعملاء</span><span class="en">Customer entry interface preview</span></p>
+    <div class="form-modes" aria-label="Interface preview mode">
+     <button type="button" data-form-mode="signin" aria-pressed="true"><span class="ar">تسجيل الدخول</span><span class="en">Sign in</span></button>
+     <button type="button" data-form-mode="create" aria-pressed="false"><span class="ar">حساب جديد</span><span class="en">Create account</span></button>
+    </div>
+    <div class="field create-field" aria-hidden="true" hidden><span class="symbol">♙</span><span class="ar">الاسم الكامل</span><span class="en">Full name</span></div>
     <div class="field" aria-hidden="true"><span class="symbol">✉</span><span class="ar">البريد الإلكتروني</span><span class="en">Email address</span></div>
     <div class="field" aria-hidden="true"><span class="symbol">◇</span><span class="ar">كلمة المرور</span><span class="en">Password</span></div>
-    <div class="primary" aria-hidden="true"><span class="ar">تسجيل الدخول</span><span class="en">Sign in</span></div>
+    <div class="primary" aria-hidden="true" id="previewAction"><span class="ar">تسجيل الدخول</span><span class="en">Sign in</span></div>
     <div class="divider"><span class="ar">أو</span><span class="en">or</span></div>
     <div class="providers" aria-hidden="true">
      <div><b class="google">G</b><span class="ar">المتابعة باستخدام Google</span><span class="en">Continue with Google</span></div>

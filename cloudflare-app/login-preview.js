@@ -16,6 +16,12 @@ document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener
 const initialView=new URLSearchParams(location.search).get('view');
 document.body.dataset.area='site';
 if(initialView==='admin')document.querySelector('[data-view="admin"]').click();
+document.querySelectorAll('[data-form-mode]').forEach(button=>button.addEventListener('click',()=>{
+ const creating=button.dataset.formMode==='create';
+ document.querySelectorAll('[data-form-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ document.querySelector('.create-field').hidden=!creating;
+ setPair('previewAction',creating?['إنشاء حساب','Create account']:['تسجيل الدخول','Sign in']);
+}));
 document.getElementById('language').addEventListener('click',e=>{
  const root=document.documentElement,arabic=root.lang!=='ar';
  root.lang=arabic?'ar':'en';root.dir=arabic?'rtl':'ltr';e.currentTarget.textContent=arabic?'English':'العربية';

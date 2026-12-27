@@ -46,6 +46,10 @@ html[lang=ar] .en,html[lang=en] .ar{display:none}html[lang=en] .panel,html[lang=
 }
 .portal-next{margin-top:20px;display:flex}
 .portal-next a:hover,.header-actions .studio-link:hover{border-color:var(--cyan);color:white}
+.form-modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border:1px solid var(--line);border-radius:11px;background:#091726}
+.form-modes button{border:0;background:transparent;color:var(--muted);font-size:13px;padding:8px}
+.form-modes button[aria-pressed=true]{background:var(--area-tint);color:var(--area-light);box-shadow:inset 0 0 0 1px #37627d}
+.create-field[hidden]{display:none}
 /* Ambient depth and a distinct palette for each workspace. */
 body{--area-light:#66d9ff;--area-tint:#173c56}
 body[data-area=admin]{--area-light:#b5a5ff;--area-tint:#302958}
